@@ -1,26 +1,102 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-gutter: #ebdcb9;
+  --bg-parchment: #f8f3ea;
+  --bg-surface: #faf6ef;
+  --bg-surface-alt: #faf4eb;
+  --bg-pill-muted: #f3eae0;
+
+  --crimson-primary: #731924;
+  --crimson-hover: #5c131c;
+  --crimson-deep: #3b050d;
+  --crimson-darkest: #1a050a;
+
+  --gold-bronze: #8b6834;
+  --gold-metallic: #c5a059;
+  --gold-bright: #ecc876;
+  --gold-ivory-border: #fff5db;
+
+  --ink-body: #352520;
+  --ink-ivory: #fdfbf7;
+  --ink-olive: #1e2b18;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-gutter: var(--bg-gutter);
+  --color-parchment: var(--bg-parchment);
+  --color-surface: var(--bg-surface);
+  --color-crimson: var(--crimson-primary);
+  --color-crimson-deep: var(--crimson-deep);
+  --color-gold-bronze: var(--gold-bronze);
+  --color-gold-metallic: var(--gold-metallic);
+  --color-gold-bright: var(--gold-bright);
+  --color-ink: var(--ink-body);
+
+  --font-cinzel: var(--font-cinzel), Georgia, serif;
+  --font-forum: var(--font-forum), Georgia, serif;
+  --font-cormorant: var(--font-cormorant), Georgia, serif;
+  --font-display: var(--font-display), Georgia, serif;
+  --font-script: var(--font-script), cursive;
+  --font-montserrat: var(--font-montserrat), sans-serif;
+  --font-baskerville: var(--font-baskerville), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-gutter);
+    color: var(--ink-body);
+    font-family: var(--font-cormorant), Georgia, serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes gold-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes hero-name-sweep {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+.cta-gold-sheen {
+  background-image: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 245, 219, 0.45) 50%,
+    transparent 75%
+  );
+  background-size: 220% 100%;
+  animation: gold-shimmer 4.2s ease-in-out infinite;
+}
+
+.hero-name-sweep {
+  background-image: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(235, 220, 185, 0.7) 50%,
+    transparent 70%
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: hero-name-sweep 8s linear infinite;
+}
+
+.hero-name-sweep-delayed {
+  animation-delay: 1.2s;
 }
